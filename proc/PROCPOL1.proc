@@ -1,0 +1,20 @@
+//PROCPOL1 PROC OUTHLQ='MYCO.POLXTR',
+//         LOADLIB='MYCO.POLXTR.LOADLIB',
+//         PLANNM=POLXTRPL
+//*
+//****************************************************************
+//* PROC : PROCPOL1
+//* DESC : Executes PGMPOL01, which reads POLICY_MASTER and
+//*        PROCESS_CONTROL and produces the fixed width policy
+//*        extract file.
+//****************************************************************
+//STEP010  EXEC PGM=PGMPOL01,PARM='&PLANNM'
+//STEPLIB  DD   DSN=&LOADLIB,DISP=SHR
+//OUTFILE  DD   DSN=&OUTHLQ..OUTPUT.D&LYYMMDD,
+//              DISP=(NEW,CATLG,DELETE),
+//              SPACE=(CYL,(5,5),RLSE),
+//              DCB=(RECFM=FB,LRECL=115,BLKSIZE=0)
+//SYSOUT   DD   SYSOUT=*
+//SYSPRINT DD   SYSOUT=*
+//SYSUDUMP DD   SYSOUT=*
+//         PEND
